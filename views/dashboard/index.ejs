@@ -1,0 +1,126 @@
+<%- include('../layouts/main-header') %>
+<div class="page-header">
+  <h2><%= t('dashboard.title') %></h2>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-value"><%= stats.total %></div>
+    <div class="kpi-label"><%= t('dashboard.totalTickets') %></div>
+    <div class="kpi-trend <%= stats.totalTrend > 0 ? 'trend-up' : stats.totalTrend < 0 ? 'trend-down' : 'trend-neutral' %>">
+      <% if (stats.totalTrend > 0) { %>&#9650; +<%= stats.totalTrend %><% } else if (stats.totalTrend < 0) { %>&#9660; <%= stats.totalTrend %><% } else { %>&#8212; 0<% } %>
+      <span class="trend-label"><%= t('dashboard.vsLastWeek') %></span>
+    </div>
+  </div>
+  <div class="kpi-card kpi-warning">
+    <div class="kpi-value"><%= stats.open %></div>
+    <div class="kpi-label"><%= t('dashboard.openTickets') %></div>
+    <div class="kpi-trend <%= stats.openTrend > 0 ? 'trend-up' : stats.openTrend < 0 ? 'trend-down' : 'trend-neutral' %>">
+      <% if (stats.openTrend > 0) { %>&#9650; +<%= stats.openTrend %><% } else if (stats.openTrend < 0) { %>&#9660; <%= stats.openTrend %><% } else { %>&#8212; 0<% } %>
+      <span class="trend-label"><%= t('dashboard.vsLastWeek') %></span>
+    </div>
+  </div>
+  <div class="kpi-card kpi-danger">
+    <div class="kpi-value"><%= stats.critical %></div>
+    <div class="kpi-label"><%= t('dashboard.criticalTickets') %></div>
+    <div class="kpi-trend <%= stats.criticalTrend > 0 ? 'trend-up' : stats.criticalTrend < 0 ? 'trend-down' : 'trend-neutral' %>">
+      <% if (stats.criticalTrend > 0) { %>&#9650; +<%= stats.criticalTrend %><% } else if (stats.criticalTrend < 0) { %>&#9660; <%= stats.criticalTrend %><% } else { %>&#8212; 0<% } %>
+      <span class="trend-label"><%= t('dashboard.vsLastWeek') %></span>
+    </div>
+  </div>
+  <div class="kpi-card kpi-info">
+    <div class="kpi-value"><%= stats.avgResolutionHours %>h</div>
+    <div class="kpi-label"><%= t('dashboard.avgResolution') %></div>
+  </div>
+  <div class="kpi-card kpi-success">
+    <div class="kpi-value"><%= stats.slaCompliance %>%</div>
+    <div class="kpi-label"><%= t('dashboard.slaCompliance') %></div>
+  </div>
+</div>
+
+<div class="chart-grid mt-4">
+  <div class="card">
+    <div class="card-header"><h3><%= t('dashboard.statusDistribution') %></h3></div>
+    <div class="card-body"><canvas id="statusChart" height="250"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h3><%= t('dashboard.priorityBreakdown') %></h3></div>
+    <div class="card-body"><canvas id="priorityChart" height="250"></canvas></div>
+  </div>
+</div>
+
+<div class="card mt-4">
+  <div class="card-header"><h3><%= t('dashboard.ticketTrend') %></h3></div>
+  <div class="card-body"><canvas id="trendChart" height="200"></canvas></div>
+</div>
+
+<div class="card mt-4">
+  <div class="card-header">
+    <h3><%= t('dashboard.recentTickets') %></h3>
+  </div>
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th><%= t('tickets.title') %></th>
+          <th><%= t('tickets.priority') %></th>
+          <th><%= t('tickets.status') %></th>
+          <th><%= t('tickets.creator') %></th>
+          <th><%= t('tickets.created') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (recentTickets && recentTickets.length > 0) { %>
+          <% recentTickets.forEach(function(ticket) { %>
+          <tr>
+            <td><a href="/tickets/<%= ticket.id %>">#<%= ticket.id %></a></td>
+            <td><a href="/tickets/<%= ticket.id %>"><%= ticket.title %></a></td>
+            <td><span class="badge badge-<%= ticket.priority.toLowerCase() %>"><%= t('priorities.' + ticket.priority) %></span></td>
+            <td><span class="badge badge-status-<%= ticket.status.toLowerCase() %>"><%= t('statuses.' + ticket.status) %></span></td>
+            <td><%= ticket.creator ? ticket.creator.fullName : '-' %></td>
+            <td><%= new Date(ticket.createdAt).toLocaleDateString() %></td>
+          </tr>
+          <% }); %>
+        <% } else { %>
+          <tr><td colspan="6" class="text-center"><%= t('common.noData') %></td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script>
+  var chartData = <%- JSON.stringify(chartData) %>;
+  var statusColors = { OPEN: '#3b82f6', ASSIGNED: '#6366f1', ACCEPTED: '#10b981', REJECTED: '#ef4444', IN_PROGRESS: '#f59e0b', COMPLETED: '#22c55e', CLOSED: '#94a3b8' };
+  var priorityColors = { LOW: '#3b82f6', MEDIUM: '#f59e0b', HIGH: '#f97316', CRITICAL: '#ef4444' };
+
+  new Chart(document.getElementById('statusChart'), {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(chartData.byStatus),
+      datasets: [{ data: Object.values(chartData.byStatus), backgroundColor: Object.keys(chartData.byStatus).map(function(s) { return statusColors[s] || '#94a3b8'; }) }]
+    },
+    options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+  });
+
+  new Chart(document.getElementById('priorityChart'), {
+    type: 'bar',
+    data: {
+      labels: Object.keys(chartData.byPriority),
+      datasets: [{ label: 'التذاكر', data: Object.values(chartData.byPriority), backgroundColor: Object.keys(chartData.byPriority).map(function(p) { return priorityColors[p] || '#94a3b8'; }) }]
+    },
+    options: { responsive: true, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+  });
+
+  new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+      labels: chartData.dailyTrend.map(function(d) { return d.date; }),
+      datasets: [{ label: 'تذاكر جديدة', data: chartData.dailyTrend.map(function(d) { return d.count; }), borderColor: '#2563eb', tension: 0.3, fill: true, backgroundColor: 'rgba(37,99,235,.1)' }]
+    },
+    options: { responsive: true, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+  });
+</script>
+<%- include('../layouts/main-footer') %>

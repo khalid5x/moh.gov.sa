@@ -1,0 +1,29 @@
+<div class="page-header">
+  <h2><%= t('departments.title') %></h2>
+  <a href="/admin/departments/create" class="btn btn-primary"><%= t('common.create') %></a>
+</div>
+<div class="card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th><%= t('departments.name') %></th>
+        <th><%= t('common.actions') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% departments.forEach(function(d) { %>
+      <tr>
+        <td><%= d.id %></td>
+        <td><%= d.name %></td>
+        <td>
+          <a href="/admin/departments/<%= d.id %>/edit" class="btn btn-sm btn-secondary"><%= t('common.edit') %></a>
+          <form method="POST" action="/admin/departments/<%= d.id %>/delete" class="inline-form" onsubmit="return confirm('<%= t('common.confirmDelete') %>')">
+            <button type="submit" class="btn btn-sm btn-danger"><%= t('common.delete') %></button>
+          </form>
+        </td>
+      </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>

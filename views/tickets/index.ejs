@@ -1,0 +1,73 @@
+<%- include('../layouts/main-header') %>
+<div class="page-header">
+  <h2><%= t('tickets.list') %></h2>
+  <% if (user && (user.role === 'EMPLOYEE' || user.role === 'TECHNICIAN')) { %>
+  <a href="/tickets/create" class="btn btn-primary"><%= t('tickets.create') %></a>
+  <% } %>
+</div>
+
+<div class="filters-bar">
+  <form method="GET" action="/tickets" class="filters-form">
+    <select name="status" class="form-control form-control-sm">
+      <option value=""><%= t('tickets.allStatuses') %></option>
+      <% statuses.forEach(function(s) { %>
+      <option value="<%= s %>" <%= filters.status === s ? 'selected' : '' %>><%= t('statuses.' + s) %></option>
+      <% }); %>
+    </select>
+    <select name="priority" class="form-control form-control-sm">
+      <option value=""><%= t('tickets.allPriorities') %></option>
+      <% priorities.forEach(function(p) { %>
+      <option value="<%= p %>" <%= filters.priority === p ? 'selected' : '' %>><%= t('priorities.' + p) %></option>
+      <% }); %>
+    </select>
+    <select name="departmentId" class="form-control form-control-sm">
+      <option value=""><%= t('tickets.allDepartments') %></option>
+      <% departments.forEach(function(d) { %>
+      <option value="<%= d.id %>" <%= filters.departmentId == d.id ? 'selected' : '' %>><%= d.name %></option>
+      <% }); %>
+    </select>
+    <input type="text" name="search" value="<%= typeof filters !== 'undefined' && filters.search ? filters.search : '' %>" placeholder="<%= t('tickets.searchPlaceholder') %>" class="form-control form-control-sm">
+    <button type="submit" class="btn btn-sm btn-secondary"><%= t('common.filter') %></button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th><%= t('tickets.title') %></th>
+        <th><%= t('tickets.department') %></th>
+        <th><%= t('tickets.priority') %></th>
+        <th><%= t('tickets.status') %></th>
+        <th><%= t('tickets.assignee') %></th>
+        <th><%= t('tickets.created') %></th>
+        <th><%= t('tickets.sla') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (tickets && tickets.length > 0) { %>
+        <% tickets.forEach(function(ticket) { %>
+        <% const slaExpired = ticket.slaDeadline && new Date() > new Date(ticket.slaDeadline) && ticket.status !== 'CLOSED' && ticket.status !== 'COMPLETED'; %>
+        <tr class="<%= slaExpired ? 'sla-expired' : '' %>">
+          <td><a href="/tickets/<%= ticket.id %>">#<%= ticket.id %></a></td>
+          <td><a href="/tickets/<%= ticket.id %>"><%= ticket.title %></a></td>
+          <td><%= ticket.department ? ticket.department.name : '-' %></td>
+          <td><span class="badge badge-<%= ticket.priority.toLowerCase() %>"><%= t('priorities.' + ticket.priority) %></span></td>
+          <td><span class="badge badge-status-<%= ticket.status.toLowerCase().replace('_','-') %>"><%= t('statuses.' + ticket.status) %></span></td>
+          <td><%= ticket.assignee ? ticket.assignee.fullName : '-' %></td>
+          <td><%= new Date(ticket.createdAt).toLocaleDateString() %></td>
+          <td><%= ticket.slaDeadline ? new Date(ticket.slaDeadline).toLocaleString() : '-' %></td>
+        </tr>
+        <% }); %>
+      <% } else { %>
+        <tr><td colspan="8" class="text-center"><%= t('common.noData') %></td></tr>
+      <% } %>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<%- include('../partials/pagination', { page, totalPages, filters }) %>
+<%- include('../layouts/main-footer') %>

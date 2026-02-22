@@ -1,0 +1,19 @@
+<div class="page-header">
+  <h2><%= t('facilities.create') %></h2>
+</div>
+<div class="card">
+  <form method="POST" action="/admin/facilities" class="form-card">
+    <div class="form-group">
+      <label for="name"><%= t('facilities.name') %> *</label>
+      <input type="text" id="name" name="name" required class="form-control">
+    </div>
+    <div class="form-group">
+      <label for="address"><%= t('facilities.address') %></label>
+      <input type="text" id="address" name="address" class="form-control">
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary"><%= t('common.submit') %></button>
+      <a href="/admin/facilities" class="btn btn-secondary"><%= t('common.cancel') %></a>
+    </div>
+  </form>
+</div>

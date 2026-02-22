@@ -1,0 +1,11 @@
+<% if (typeof totalPages !== 'undefined' && totalPages > 1) { %>
+<div class="pagination">
+  <% for (let i = 1; i <= totalPages; i++) { %>
+    <% if (i === page) { %>
+      <span class="pagination-link active"><%= i %></span>
+    <% } else { %>
+      <a href="?page=<%= i %><%= typeof filters !== 'undefined' && filters.status ? '&status=' + filters.status : '' %><%= typeof filters !== 'undefined' && filters.priority ? '&priority=' + filters.priority : '' %><%= typeof filters !== 'undefined' && filters.departmentId ? '&departmentId=' + filters.departmentId : '' %>" class="pagination-link"><%= i %></a>
+    <% } %>
+  <% } %>
+</div>
+<% } %>

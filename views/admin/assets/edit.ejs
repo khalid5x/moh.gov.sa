@@ -1,0 +1,32 @@
+<div class="page-header">
+  <h2><%= t('assets.edit') %></h2>
+</div>
+<div class="card">
+  <form method="POST" action="/admin/assets/<%= asset.id %>" class="form-card">
+    <div class="form-group">
+      <label for="name"><%= t('assets.name') %> *</label>
+      <input type="text" id="name" name="name" value="<%= asset.name %>" required class="form-control">
+    </div>
+    <div class="form-group">
+      <label for="assetTag"><%= t('assets.tag') %></label>
+      <input type="text" id="assetTag" name="assetTag" value="<%= asset.assetTag || '' %>" class="form-control">
+    </div>
+    <div class="form-group">
+      <label for="location"><%= t('assets.location') %></label>
+      <input type="text" id="location" name="location" value="<%= asset.location || '' %>" class="form-control">
+    </div>
+    <div class="form-group">
+      <label for="departmentId"><%= t('tickets.department') %></label>
+      <select id="departmentId" name="departmentId" class="form-control">
+        <option value=""><%= t('common.select') %></option>
+        <% departments.forEach(function(d) { %>
+        <option value="<%= d.id %>" <%= asset.departmentId == d.id ? 'selected' : '' %>><%= d.name %></option>
+        <% }); %>
+      </select>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary"><%= t('common.submit') %></button>
+      <a href="/admin/assets" class="btn btn-secondary"><%= t('common.cancel') %></a>
+    </div>
+  </form>
+</div>

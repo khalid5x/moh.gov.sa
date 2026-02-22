@@ -1,0 +1,30 @@
+<nav class="top-nav">
+  <div class="nav-brand">
+    <button class="menu-toggle" aria-label="Toggle menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+    <a href="/dashboard">HCM Tickets</a>
+  </div>
+  <% if (user) { %>
+  <form method="GET" action="/tickets" class="nav-search">
+    <input type="text" name="search" placeholder="<%= t('tickets.searchPlaceholder') %>" class="form-control form-control-sm">
+  </form>
+  <% } %>
+  <div class="nav-right">
+    <div class="lang-switcher">
+      <a href="?lang=en" class="<%= locale === 'en' ? 'active' : '' %>">EN</a>
+      <a href="?lang=ar" class="<%= locale === 'ar' ? 'active' : '' %>">AR</a>
+    </div>
+    <% if (user) { %>
+    <div class="user-menu">
+      <span class="user-name"><%= user.fullName %></span>
+      <span class="user-role badge badge-<%= user.role.toLowerCase() %>"><%= t('roles.' + user.role) %></span>
+      <a href="/auth/logout" class="btn btn-sm btn-outline"><%= t('nav.logout') %></a>
+    </div>
+    <% } %>
+  </div>
+</nav>

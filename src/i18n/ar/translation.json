@@ -1,0 +1,146 @@
+{
+  "auth": {
+    "subtitle": "نظام إدارة الصيانة الصحية",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "login": "تسجيل الدخول",
+    "loginFailed": "البريد الإلكتروني أو كلمة المرور غير صحيحة"
+  },
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "tickets": "التذاكر",
+    "newTicket": "تذكرة جديدة",
+    "reports": "التقارير",
+    "admin": "الإدارة",
+    "users": "المستخدمون",
+    "departments": "الأقسام",
+    "assets": "الأصول",
+    "facilities": "المنشآت",
+    "logout": "تسجيل الخروج"
+  },
+  "roles": {
+    "EMPLOYEE": "موظف",
+    "TECHNICIAN": "فني",
+    "IT_MANAGER": "مدير تقنية المعلومات",
+    "GENERAL_MANAGER": "المدير العام"
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "totalTickets": "إجمالي التذاكر",
+    "openTickets": "التذاكر المفتوحة",
+    "criticalTickets": "التذاكر الحرجة",
+    "avgResolution": "متوسط وقت الحل",
+    "slaCompliance": "الالتزام باتفاقية مستوى الخدمة",
+    "recentTickets": "أحدث التذاكر",
+    "statusDistribution": "توزيع الحالات",
+    "priorityBreakdown": "توزيع الأولويات",
+    "ticketTrend": "اتجاه التذاكر (آخر 7 أيام)",
+    "vsLastWeek": "مقارنة بالأسبوع الماضي"
+  },
+  "tickets": {
+    "list": "التذاكر",
+    "create": "إنشاء تذكرة",
+    "ticket": "تذكرة",
+    "title": "العنوان",
+    "description": "الوصف",
+    "priority": "الأولوية",
+    "status": "الحالة",
+    "department": "القسم",
+    "asset": "الأصل",
+    "creator": "أنشأ بواسطة",
+    "assignee": "مسند إلى",
+    "created": "تاريخ الإنشاء",
+    "sla": "الموعد النهائي",
+    "slaExpired": "منتهي الصلاحية",
+    "resolvedAt": "تاريخ الحل",
+    "image": "المرفق",
+    "actions": "الإجراءات",
+    "auditLog": "سجل المراجعة",
+    "selectTechnician": "اختر فني",
+    "allStatuses": "جميع الحالات",
+    "allPriorities": "جميع الأولويات",
+    "allDepartments": "جميع الأقسام",
+    "comments": "التعليقات",
+    "noComments": "لا توجد تعليقات بعد",
+    "addComment": "أضف تعليقاً...",
+    "submitComment": "إضافة تعليق",
+    "searchPlaceholder": "البحث في التذاكر..."
+  },
+  "statuses": {
+    "OPEN": "مفتوحة",
+    "ASSIGNED": "تعيين",
+    "ACCEPTED": "قبول",
+    "REJECTED": "رفض",
+    "IN_PROGRESS": "قيد التنفيذ",
+    "COMPLETED": "مكتملة",
+    "CLOSED": "إغلاق"
+  },
+  "priorities": {
+    "LOW": "منخفضة",
+    "MEDIUM": "متوسطة",
+    "HIGH": "عالية",
+    "CRITICAL": "حرجة"
+  },
+  "facilities": {
+    "title": "المنشآت",
+    "create": "إنشاء منشأة",
+    "edit": "تعديل منشأة",
+    "name": "الاسم",
+    "address": "العنوان",
+    "status": "الحالة"
+  },
+  "departments": {
+    "title": "الأقسام",
+    "create": "إنشاء قسم",
+    "edit": "تعديل قسم",
+    "name": "الاسم"
+  },
+  "assets": {
+    "title": "الأصول",
+    "create": "إنشاء أصل",
+    "edit": "تعديل أصل",
+    "name": "الاسم",
+    "tag": "رقم الأصل",
+    "location": "الموقع"
+  },
+  "users": {
+    "title": "المستخدمون",
+    "create": "إنشاء مستخدم",
+    "edit": "تعديل مستخدم",
+    "name": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "passwordOptional": "كلمة المرور (اختياري)",
+    "leaveBlank": "اتركه فارغاً للإبقاء على الحالي",
+    "role": "الدور",
+    "facility": "المنشأة"
+  },
+  "reports": {
+    "title": "التقارير",
+    "dateFrom": "من تاريخ",
+    "dateTo": "إلى تاريخ",
+    "totalTickets": "إجمالي التذاكر",
+    "byDepartment": "حسب القسم",
+    "byStatus": "حسب الحالة",
+    "byPriority": "حسب الأولوية",
+    "avgResolution": "متوسط الحل حسب القسم",
+    "count": "العدد",
+    "hours": "ساعات"
+  },
+  "common": {
+    "create": "إنشاء",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "submit": "إرسال",
+    "cancel": "إلغاء",
+    "back": "رجوع",
+    "filter": "تصفية",
+    "actions": "إجراءات",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "select": "-- اختر --",
+    "noData": "لا توجد بيانات",
+    "confirmDelete": "هل أنت متأكد من الحذف؟",
+    "unassigned": "غير مسند"
+  }
+}

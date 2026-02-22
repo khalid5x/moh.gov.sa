@@ -1,0 +1,52 @@
+<div class="page-header">
+  <h2><%= t('users.create') %></h2>
+</div>
+<div class="card">
+  <form method="POST" action="/admin/users" class="form-card">
+    <div class="form-group">
+      <label for="fullName"><%= t('users.name') %> *</label>
+      <input type="text" id="fullName" name="fullName" required class="form-control">
+    </div>
+    <div class="form-group">
+      <label for="email"><%= t('users.email') %> *</label>
+      <input type="email" id="email" name="email" required class="form-control">
+    </div>
+    <div class="form-group">
+      <label for="password"><%= t('users.password') %> *</label>
+      <input type="password" id="password" name="password" required class="form-control" minlength="6">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="role"><%= t('users.role') %> *</label>
+        <select id="role" name="role" required class="form-control">
+          <% roles.forEach(function(r) { %>
+          <option value="<%= r %>"><%= t('roles.' + r) %></option>
+          <% }); %>
+        </select>
+      </div>
+      <% if (facilities.length > 1) { %>
+      <div class="form-group">
+        <label for="facilityId"><%= t('users.facility') %></label>
+        <select id="facilityId" name="facilityId" class="form-control">
+          <% facilities.forEach(function(f) { %>
+          <option value="<%= f.id %>"><%= f.name %></option>
+          <% }); %>
+        </select>
+      </div>
+      <% } %>
+      <div class="form-group">
+        <label for="departmentId"><%= t('tickets.department') %></label>
+        <select id="departmentId" name="departmentId" class="form-control">
+          <option value=""><%= t('common.select') %></option>
+          <% departments.forEach(function(d) { %>
+          <option value="<%= d.id %>"><%= d.name %></option>
+          <% }); %>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary"><%= t('common.submit') %></button>
+      <a href="/admin/users" class="btn btn-secondary"><%= t('common.cancel') %></a>
+    </div>
+  </form>
+</div>

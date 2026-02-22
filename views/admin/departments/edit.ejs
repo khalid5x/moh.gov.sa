@@ -1,0 +1,15 @@
+<div class="page-header">
+  <h2><%= t('departments.edit') %></h2>
+</div>
+<div class="card">
+  <form method="POST" action="/admin/departments/<%= department.id %>" class="form-card">
+    <div class="form-group">
+      <label for="name"><%= t('departments.name') %> *</label>
+      <input type="text" id="name" name="name" value="<%= department.name %>" required class="form-control">
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary"><%= t('common.submit') %></button>
+      <a href="/admin/departments" class="btn btn-secondary"><%= t('common.cancel') %></a>
+    </div>
+  </form>
+</div>

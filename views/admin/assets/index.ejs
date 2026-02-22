@@ -1,0 +1,35 @@
+<div class="page-header">
+  <h2><%= t('assets.title') %></h2>
+  <a href="/admin/assets/create" class="btn btn-primary"><%= t('common.create') %></a>
+</div>
+<div class="card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th><%= t('assets.name') %></th>
+        <th><%= t('assets.tag') %></th>
+        <th><%= t('assets.location') %></th>
+        <th><%= t('tickets.department') %></th>
+        <th><%= t('common.actions') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% assets.forEach(function(a) { %>
+      <tr>
+        <td><%= a.id %></td>
+        <td><%= a.name %></td>
+        <td><%= a.assetTag || '-' %></td>
+        <td><%= a.location || '-' %></td>
+        <td><%= a.department ? a.department.name : '-' %></td>
+        <td>
+          <a href="/admin/assets/<%= a.id %>/edit" class="btn btn-sm btn-secondary"><%= t('common.edit') %></a>
+          <form method="POST" action="/admin/assets/<%= a.id %>/delete" class="inline-form" onsubmit="return confirm('<%= t('common.confirmDelete') %>')">
+            <button type="submit" class="btn btn-sm btn-danger"><%= t('common.delete') %></button>
+          </form>
+        </td>
+      </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>

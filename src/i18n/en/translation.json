@@ -1,0 +1,146 @@
+{
+  "auth": {
+    "subtitle": "Healthcare Maintenance Management",
+    "email": "Email",
+    "password": "Password",
+    "login": "Sign In",
+    "loginFailed": "Invalid email or password"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "tickets": "Tickets",
+    "newTicket": "New Ticket",
+    "reports": "Reports",
+    "admin": "Administration",
+    "users": "Users",
+    "departments": "Departments",
+    "assets": "Assets",
+    "facilities": "Facilities",
+    "logout": "Logout"
+  },
+  "roles": {
+    "EMPLOYEE": "Employee",
+    "TECHNICIAN": "Technician",
+    "IT_MANAGER": "IT Manager",
+    "GENERAL_MANAGER": "General Manager"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "totalTickets": "Total Tickets",
+    "openTickets": "Open Tickets",
+    "criticalTickets": "Critical Tickets",
+    "avgResolution": "Avg Resolution Time",
+    "slaCompliance": "SLA Compliance",
+    "recentTickets": "Recent Tickets",
+    "statusDistribution": "Status Distribution",
+    "priorityBreakdown": "Priority Breakdown",
+    "ticketTrend": "Ticket Trend (Last 7 Days)",
+    "vsLastWeek": "vs last week"
+  },
+  "tickets": {
+    "list": "Tickets",
+    "create": "Create Ticket",
+    "ticket": "Ticket",
+    "title": "Title",
+    "description": "Description",
+    "priority": "Priority",
+    "status": "Status",
+    "department": "Department",
+    "asset": "Asset",
+    "creator": "Created By",
+    "assignee": "Assigned To",
+    "created": "Created",
+    "sla": "SLA Deadline",
+    "slaExpired": "SLA Expired",
+    "resolvedAt": "Resolved At",
+    "image": "Attachment",
+    "actions": "Actions",
+    "auditLog": "Audit Log",
+    "selectTechnician": "Select Technician",
+    "allStatuses": "All Statuses",
+    "allPriorities": "All Priorities",
+    "allDepartments": "All Departments",
+    "comments": "Comments",
+    "noComments": "No comments yet",
+    "addComment": "Add a comment...",
+    "submitComment": "Add Comment",
+    "searchPlaceholder": "Search tickets..."
+  },
+  "statuses": {
+    "OPEN": "Open",
+    "ASSIGNED": "Assign",
+    "ACCEPTED": "Accept",
+    "REJECTED": "Reject",
+    "IN_PROGRESS": "In Progress",
+    "COMPLETED": "Complete",
+    "CLOSED": "Close"
+  },
+  "priorities": {
+    "LOW": "Low",
+    "MEDIUM": "Medium",
+    "HIGH": "High",
+    "CRITICAL": "Critical"
+  },
+  "facilities": {
+    "title": "Facilities",
+    "create": "Create Facility",
+    "edit": "Edit Facility",
+    "name": "Name",
+    "address": "Address",
+    "status": "Status"
+  },
+  "departments": {
+    "title": "Departments",
+    "create": "Create Department",
+    "edit": "Edit Department",
+    "name": "Name"
+  },
+  "assets": {
+    "title": "Assets",
+    "create": "Create Asset",
+    "edit": "Edit Asset",
+    "name": "Name",
+    "tag": "Asset Tag",
+    "location": "Location"
+  },
+  "users": {
+    "title": "Users",
+    "create": "Create User",
+    "edit": "Edit User",
+    "name": "Full Name",
+    "email": "Email",
+    "password": "Password",
+    "passwordOptional": "Password (optional)",
+    "leaveBlank": "Leave blank to keep current",
+    "role": "Role",
+    "facility": "Facility"
+  },
+  "reports": {
+    "title": "Reports",
+    "dateFrom": "From Date",
+    "dateTo": "To Date",
+    "totalTickets": "Total Tickets",
+    "byDepartment": "By Department",
+    "byStatus": "By Status",
+    "byPriority": "By Priority",
+    "avgResolution": "Avg Resolution by Department",
+    "count": "Count",
+    "hours": "Hours"
+  },
+  "common": {
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "back": "Back",
+    "filter": "Filter",
+    "actions": "Actions",
+    "active": "Active",
+    "inactive": "Inactive",
+    "select": "-- Select --",
+    "noData": "No data found",
+    "confirmDelete": "Are you sure you want to delete?",
+    "unassigned": "Unassigned"
+  }
+}

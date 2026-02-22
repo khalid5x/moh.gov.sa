@@ -1,0 +1,33 @@
+<div class="page-header">
+  <h2><%= t('facilities.title') %></h2>
+  <a href="/admin/facilities/create" class="btn btn-primary"><%= t('common.create') %></a>
+</div>
+<div class="card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th><%= t('facilities.name') %></th>
+        <th><%= t('facilities.address') %></th>
+        <th><%= t('facilities.status') %></th>
+        <th><%= t('common.actions') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% facilities.forEach(function(f) { %>
+      <tr>
+        <td><%= f.id %></td>
+        <td><%= f.name %></td>
+        <td><%= f.address || '-' %></td>
+        <td><span class="badge badge-<%= f.isActive ? 'success' : 'secondary' %>"><%= f.isActive ? t('common.active') : t('common.inactive') %></span></td>
+        <td>
+          <a href="/admin/facilities/<%= f.id %>/edit" class="btn btn-sm btn-secondary"><%= t('common.edit') %></a>
+          <form method="POST" action="/admin/facilities/<%= f.id %>/delete" class="inline-form" onsubmit="return confirm('<%= t('common.confirmDelete') %>')">
+            <button type="submit" class="btn btn-sm btn-danger"><%= t('common.delete') %></button>
+          </form>
+        </td>
+      </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>

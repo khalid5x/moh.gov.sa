@@ -1,0 +1,155 @@
+<%- include('../layouts/main-header') %>
+<div class="page-header">
+  <h2><%= t('tickets.ticket') %> #<%= ticket.id %></h2>
+  <a href="/tickets" class="btn btn-secondary"><%= t('common.back') %></a>
+</div>
+
+<div class="ticket-detail">
+  <div class="card">
+    <div class="card-header">
+      <h3><%= ticket.title %></h3>
+      <div class="ticket-meta">
+        <span class="badge badge-<%= ticket.priority.toLowerCase() %>"><%= t('priorities.' + ticket.priority) %></span>
+        <span class="badge badge-status-<%= ticket.status.toLowerCase().replace('_','-') %>"><%= t('statuses.' + ticket.status) %></span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label><%= t('tickets.creator') %></label>
+          <span><%= ticket.creator ? ticket.creator.fullName : '-' %></span>
+        </div>
+        <div class="detail-item">
+          <label><%= t('tickets.assignee') %></label>
+          <span><%= ticket.assignee ? ticket.assignee.fullName : t('common.unassigned') %></span>
+        </div>
+        <div class="detail-item">
+          <label><%= t('tickets.department') %></label>
+          <span><%= ticket.department ? ticket.department.name : '-' %></span>
+        </div>
+        <div class="detail-item">
+          <label><%= t('tickets.asset') %></label>
+          <span><%= ticket.asset ? ticket.asset.name : '-' %></span>
+        </div>
+        <div class="detail-item">
+          <label><%= t('tickets.created') %></label>
+          <span><%= new Date(ticket.createdAt).toLocaleString() %></span>
+        </div>
+        <div class="detail-item">
+          <label><%= t('tickets.sla') %></label>
+          <% const slaExpired = ticket.slaDeadline && new Date() > new Date(ticket.slaDeadline) && ticket.status !== 'CLOSED' && ticket.status !== 'COMPLETED'; %>
+          <span class="<%= slaExpired ? 'text-danger' : '' %>">
+            <%= ticket.slaDeadline ? new Date(ticket.slaDeadline).toLocaleString() : '-' %>
+            <% if (slaExpired) { %> (<%= t('tickets.slaExpired') %>)<% } %>
+          </span>
+        </div>
+        <% if (ticket.resolvedAt) { %>
+        <div class="detail-item">
+          <label><%= t('tickets.resolvedAt') %></label>
+          <span><%= new Date(ticket.resolvedAt).toLocaleString() %></span>
+        </div>
+        <% } %>
+      </div>
+
+      <% if (ticket.description) { %>
+      <div class="ticket-description">
+        <h4><%= t('tickets.description') %></h4>
+        <p><%= ticket.description %></p>
+      </div>
+      <% } %>
+
+      <% if (ticket.imagePath) { %>
+      <div class="ticket-image">
+        <h4><%= t('tickets.image') %></h4>
+        <img src="<%= ticket.imagePath %>" alt="صورة التذكرة" class="img-preview">
+      </div>
+      <% } %>
+    </div>
+  </div>
+
+  <% if (transitions && transitions.length > 0) { %>
+  <div class="card mt-3">
+    <div class="card-header">
+      <h3><%= t('tickets.actions') %></h3>
+    </div>
+    <div class="card-body">
+      <% transitions.forEach(function(status) { %>
+        <form method="POST" action="/tickets/<%= ticket.id %>/transition" class="inline-form">
+          <input type="hidden" name="status" value="<%= status %>">
+          <% if (status === 'ASSIGNED' && technicians && technicians.length > 0) { %>
+          <div class="form-group form-inline">
+            <select name="assigneeId" required class="form-control form-control-sm">
+              <option value=""><%= t('tickets.selectTechnician') %></option>
+              <% technicians.forEach(function(tech) { %>
+              <option value="<%= tech.id %>"><%= tech.fullName %></option>
+              <% }); %>
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm"><%= t('statuses.' + status) %></button>
+          </div>
+          <% } else { %>
+          <button type="submit" class="btn btn-sm btn-<%= status === 'REJECTED' ? 'danger' : 'primary' %>"><%= t('statuses.' + status) %></button>
+          <% } %>
+        </form>
+      <% }); %>
+    </div>
+  </div>
+  <% } %>
+
+  <div class="card mt-3">
+    <div class="card-header">
+      <h3><%= t('tickets.comments') %></h3>
+    </div>
+    <div class="card-body">
+      <% if (ticket.comments && ticket.comments.length > 0) { %>
+        <% ticket.comments.forEach(function(comment) { %>
+        <div class="comment">
+          <div class="comment-header">
+            <strong><%= comment.author ? comment.author.fullName : 'غير معروف' %></strong>
+            <span class="comment-date"><%= new Date(comment.createdAt).toLocaleString() %></span>
+          </div>
+          <div class="comment-body"><%= comment.content %></div>
+        </div>
+        <% }); %>
+      <% } else { %>
+        <p class="text-muted"><%= t('tickets.noComments') %></p>
+      <% } %>
+
+      <form method="POST" action="/tickets/<%= ticket.id %>/comments" class="comment-form mt-3">
+        <div class="form-group">
+          <textarea name="content" required rows="3" class="form-control" placeholder="<%= t('tickets.addComment') %>"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm"><%= t('tickets.submitComment') %></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card mt-3">
+    <div class="card-header">
+      <h3><%= t('tickets.auditLog') %></h3>
+    </div>
+    <div class="card-body">
+      <div class="timeline">
+        <% if (ticket.logs && ticket.logs.length > 0) { %>
+          <% ticket.logs.forEach(function(log) { %>
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <strong><%= log.performedBy ? log.performedBy.fullName : 'النظام' %></strong>
+                <span class="timeline-date"><%= new Date(log.createdAt).toLocaleString() %></span>
+              </div>
+              <div class="timeline-body">
+                <span class="badge badge-sm"><%= log.action %></span>
+                <%= log.details %>
+              </div>
+            </div>
+          </div>
+          <% }); %>
+        <% } else { %>
+          <p><%= t('common.noData') %></p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../layouts/main-footer') %>

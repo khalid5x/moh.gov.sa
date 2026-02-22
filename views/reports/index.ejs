@@ -1,0 +1,176 @@
+<%- include('../layouts/main-header') %>
+<div class="page-header">
+  <h2><%= t('reports.title') %></h2>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <form method="GET" action="/reports" class="filters-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label><%= t('reports.dateFrom') %></label>
+          <input type="date" name="dateFrom" value="<%= filters.dateFrom || '' %>" class="form-control form-control-sm">
+        </div>
+        <div class="form-group">
+          <label><%= t('reports.dateTo') %></label>
+          <input type="date" name="dateTo" value="<%= filters.dateTo || '' %>" class="form-control form-control-sm">
+        </div>
+        <div class="form-group">
+          <label><%= t('tickets.department') %></label>
+          <select name="departmentId" class="form-control form-control-sm">
+            <option value=""><%= t('tickets.allDepartments') %></option>
+            <% departments.forEach(function(d) { %>
+            <option value="<%= d.id %>" <%= filters.departmentId == d.id ? 'selected' : '' %>><%= d.name %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><%= t('tickets.priority') %></label>
+          <select name="priority" class="form-control form-control-sm">
+            <option value=""><%= t('tickets.allPriorities') %></option>
+            <% priorities.forEach(function(p) { %>
+            <option value="<%= p %>" <%= filters.priority === p ? 'selected' : '' %>><%= t('priorities.' + p) %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><%= t('tickets.status') %></label>
+          <select name="status" class="form-control form-control-sm">
+            <option value=""><%= t('tickets.allStatuses') %></option>
+            <% statuses.forEach(function(s) { %>
+            <option value="<%= s %>" <%= filters.status === s ? 'selected' : '' %>><%= t('statuses.' + s) %></option>
+            <% }); %>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm"><%= t('common.filter') %></button>
+    </form>
+  </div>
+</div>
+
+<div class="report-grid mt-4">
+  <div class="card">
+    <div class="card-header"><h3><%= t('reports.totalTickets') %>: <%= reportData.total %></h3></div>
+  </div>
+</div>
+
+<div class="chart-grid mt-4">
+  <div class="card">
+    <div class="card-header"><h3><%= t('reports.byDepartment') %></h3></div>
+    <div class="card-body">
+      <canvas id="deptChart" height="200"></canvas>
+      <div class="table-responsive mt-3"><table class="table">
+        <thead><tr><th><%= t('tickets.department') %></th><th><%= t('reports.count') %></th></tr></thead>
+        <tbody>
+          <% Object.entries(reportData.byDept).forEach(function([dept, count]) { %>
+          <tr><td><%= dept %></td><td><%= count %></td></tr>
+          <% }); %>
+          <% if (Object.keys(reportData.byDept).length === 0) { %>
+          <tr><td colspan="2" class="text-center"><%= t('common.noData') %></td></tr>
+          <% } %>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3><%= t('reports.byStatus') %></h3></div>
+    <div class="card-body">
+      <canvas id="statusChart" height="200"></canvas>
+      <div class="table-responsive mt-3"><table class="table">
+        <thead><tr><th><%= t('tickets.status') %></th><th><%= t('reports.count') %></th></tr></thead>
+        <tbody>
+          <% Object.entries(reportData.byStatus).forEach(function([status, count]) { %>
+          <tr><td><span class="badge badge-status-<%= status.toLowerCase().replace('_','-') %>"><%= t('statuses.' + status) %></span></td><td><%= count %></td></tr>
+          <% }); %>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3><%= t('reports.byPriority') %></h3></div>
+    <div class="card-body">
+      <canvas id="priorityChart" height="200"></canvas>
+      <div class="table-responsive mt-3"><table class="table">
+        <thead><tr><th><%= t('tickets.priority') %></th><th><%= t('reports.count') %></th></tr></thead>
+        <tbody>
+          <% Object.entries(reportData.byPriority).forEach(function([priority, count]) { %>
+          <tr><td><span class="badge badge-<%= priority.toLowerCase() %>"><%= t('priorities.' + priority) %></span></td><td><%= count %></td></tr>
+          <% }); %>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3><%= t('reports.avgResolution') %></h3></div>
+    <div class="card-body">
+      <canvas id="resolutionChart" height="200"></canvas>
+      <div class="table-responsive mt-3"><table class="table">
+        <thead><tr><th><%= t('tickets.department') %></th><th><%= t('reports.hours') %></th></tr></thead>
+        <tbody>
+          <% Object.entries(reportData.avgResolutionByDept).forEach(function([dept, hours]) { %>
+          <tr><td><%= dept %></td><td><%= hours %>h</td></tr>
+          <% }); %>
+          <% if (Object.keys(reportData.avgResolutionByDept).length === 0) { %>
+          <tr><td colspan="2" class="text-center"><%= t('common.noData') %></td></tr>
+          <% } %>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script>
+  var reportData = <%- JSON.stringify(reportData) %>;
+  var statusColors = { OPEN: '#3b82f6', ASSIGNED: '#6366f1', ACCEPTED: '#10b981', REJECTED: '#ef4444', IN_PROGRESS: '#f59e0b', COMPLETED: '#22c55e', CLOSED: '#94a3b8' };
+  var priorityColors = { LOW: '#3b82f6', MEDIUM: '#f59e0b', HIGH: '#f97316', CRITICAL: '#ef4444' };
+  var chartColors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#6366f1', '#ec4899', '#14b8a6', '#f97316'];
+
+  if (Object.keys(reportData.byDept).length > 0) {
+    new Chart(document.getElementById('deptChart'), {
+      type: 'bar',
+      data: {
+        labels: Object.keys(reportData.byDept),
+        datasets: [{ label: 'التذاكر', data: Object.values(reportData.byDept), backgroundColor: chartColors.slice(0, Object.keys(reportData.byDept).length) }]
+      },
+      options: { indexAxis: 'y', responsive: true, scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+    });
+  }
+
+  if (Object.keys(reportData.byStatus).length > 0) {
+    new Chart(document.getElementById('statusChart'), {
+      type: 'doughnut',
+      data: {
+        labels: Object.keys(reportData.byStatus),
+        datasets: [{ data: Object.values(reportData.byStatus), backgroundColor: Object.keys(reportData.byStatus).map(function(s) { return statusColors[s] || '#94a3b8'; }) }]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+  }
+
+  if (Object.keys(reportData.byPriority).length > 0) {
+    new Chart(document.getElementById('priorityChart'), {
+      type: 'bar',
+      data: {
+        labels: Object.keys(reportData.byPriority),
+        datasets: [{ label: 'التذاكر', data: Object.values(reportData.byPriority), backgroundColor: Object.keys(reportData.byPriority).map(function(p) { return priorityColors[p] || '#94a3b8'; }) }]
+      },
+      options: { responsive: true, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+    });
+  }
+
+  if (Object.keys(reportData.avgResolutionByDept).length > 0) {
+    new Chart(document.getElementById('resolutionChart'), {
+      type: 'bar',
+      data: {
+        labels: Object.keys(reportData.avgResolutionByDept),
+        datasets: [{ label: 'ساعات', data: Object.values(reportData.avgResolutionByDept), backgroundColor: '#0891b2' }]
+      },
+      options: { indexAxis: 'y', responsive: true, scales: { x: { beginAtZero: true } } }
+    });
+  }
+</script>
+<%- include('../layouts/main-footer') %>

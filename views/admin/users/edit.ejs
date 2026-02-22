@@ -1,0 +1,58 @@
+<div class="page-header">
+  <h2><%= t('users.edit') %></h2>
+</div>
+<div class="card">
+  <form method="POST" action="/admin/users/<%= editUser.id %>" class="form-card">
+    <div class="form-group">
+      <label for="fullName"><%= t('users.name') %> *</label>
+      <input type="text" id="fullName" name="fullName" value="<%= editUser.fullName %>" required class="form-control">
+    </div>
+    <div class="form-group">
+      <label for="email"><%= t('users.email') %> *</label>
+      <input type="email" id="email" name="email" value="<%= editUser.email %>" required class="form-control">
+    </div>
+    <div class="form-group">
+      <label for="password"><%= t('users.passwordOptional') %></label>
+      <input type="password" id="password" name="password" class="form-control" minlength="6" placeholder="<%= t('users.leaveBlank') %>">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="role"><%= t('users.role') %> *</label>
+        <select id="role" name="role" required class="form-control">
+          <% roles.forEach(function(r) { %>
+          <option value="<%= r %>" <%= editUser.role === r ? 'selected' : '' %>><%= t('roles.' + r) %></option>
+          <% }); %>
+        </select>
+      </div>
+      <% if (facilities.length > 1) { %>
+      <div class="form-group">
+        <label for="facilityId"><%= t('users.facility') %></label>
+        <select id="facilityId" name="facilityId" class="form-control">
+          <% facilities.forEach(function(f) { %>
+          <option value="<%= f.id %>" <%= editUser.facilityId == f.id ? 'selected' : '' %>><%= f.name %></option>
+          <% }); %>
+        </select>
+      </div>
+      <% } %>
+      <div class="form-group">
+        <label for="departmentId"><%= t('tickets.department') %></label>
+        <select id="departmentId" name="departmentId" class="form-control">
+          <option value=""><%= t('common.select') %></option>
+          <% departments.forEach(function(d) { %>
+          <option value="<%= d.id %>" <%= editUser.departmentId == d.id ? 'selected' : '' %>><%= d.name %></option>
+          <% }); %>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="checkbox-label">
+        <input type="checkbox" name="isActive" <%= editUser.isActive ? 'checked' : '' %>>
+        <%= t('common.active') %>
+      </label>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary"><%= t('common.submit') %></button>
+      <a href="/admin/users" class="btn btn-secondary"><%= t('common.cancel') %></a>
+    </div>
+  </form>
+</div>
